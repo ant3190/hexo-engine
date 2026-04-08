@@ -1,0 +1,55 @@
+/* ==============================================
+   使用洛谷、CF、AtCoder 的官方原版 CDN 注入图标
+   ============================================== */
+
+/* 洛谷 (直接调用洛谷前端 fe 官方 CDN) */
+.iconfont.icon-luogu::before {
+  content: "";
+  display: inline-block;
+  
+  /* 关键修改 1：把显示框的宽度收窄，直接“切掉”右边的文字 */
+  width: 0.79em;  
+  height: 1.1em;
+  
+  /* 关键修改 2：把背景图稍微放大到 110%，进一步把文字往右边挤出去 */
+  background: url('https://cdn.luogu.com.cn/fe/logo.png') no-repeat left center;
+  background-size: auto 110%; 
+  
+  filter: grayscale(100%) contrast(150%);
+  vertical-align: -0.15em;
+  
+  /* 因为刚才把宽度收窄了，这里右边距稍微加大一点，避免和后面的内容挨得太紧 */
+  margin-right: 4px; 
+}
+
+/* Codeforces (调用全球最大的 jsDelivr 开源 CDN) */
+.iconfont.icon-codeforces::before {
+  content: "";
+  display: inline-block;
+  width: 1.1em;
+  height: 1.1em;
+  background: url('https://cdn.jsdelivr.net/npm/simple-icons@11.0.0/icons/codeforces.svg') no-repeat center / contain;
+  vertical-align: -0.15em;
+  margin-right: 4px;
+}
+
+/* AtCoder (调用 AtCoder 官网的 assets CDN) */
+.iconfont.icon-atcoder::before {
+  content: "";
+  display: inline-block;
+  width: 1.1em;
+  height: 1.1em;
+  background: url('https://img.atcoder.jp/assets/logo.png') no-repeat center / contain;
+  filter: grayscale(100%) contrast(150%);
+  vertical-align: -0.15em;
+  margin-right: 4px;
+}
+
+/* ==============================================
+   适配黑夜模式：如果你的博客切换到暗色，图标自动变白
+   ============================================== */
+[data-user-color-scheme="dark"] .iconfont.icon-luogu::before,
+[data-user-color-scheme="dark"] .iconfont.icon-codeforces::before,
+[data-user-color-scheme="dark"] .iconfont.icon-atcoder::before {
+  filter: grayscale(100%) invert(100%) brightness(200%);
+}
